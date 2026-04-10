@@ -1,0 +1,25 @@
+---
+- name: ACI Interface Description Playbook
+  hosts: localhost
+  gather_facts: no
+
+  tasks:
+  - name: Set Interface Description
+    cisco.aci.aci_interface_description:
+      host: HOST
+      username: USER
+      password: PASSWORD
+      validate_certs: no
+      pod_id: ID
+      node_id: "{{ item.node_id }}"
+      node_type: "{{ item.node_type }}"
+      interface: "{{ item.interface }}"
+      description: "{{ item.description }}"
+      state: present
+    loop:
+# EXAMPLE INTERFACES
+#      - { node_id: 101, node_type: leaf, interface: '1/1', description: 'Configured by Ansible' }
+#      - { node_id: 102, node_type: leaf, interface: '1/1', description: 'Configured by Ansible' }
+#      - { node_id: 201, node_type: spine, interface: '5/1', description: 'Configured by Ansible' }
+# PASTE INTERFACES BELOW
+
